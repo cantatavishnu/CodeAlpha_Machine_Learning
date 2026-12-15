@@ -1,28 +1,26 @@
-# CodeAlpha Task 1 — Credit Scoring Model
+# CodeAlpha Task 3 — Handwritten Character Recognition
 
 ## Objective
-Build a supervised classification model that estimates a demonstration creditworthiness label from financial and employment-style features.
+Recognize handwritten digits from images and classify them from 0 to 9.
 
 ## Dataset
-The script creates a **synthetic dataset** for learning and reproducibility. It is not real customer or bank data and must not be used for real credit decisions.
+Uses scikit-learn's built-in Digits dataset: 1,797 labelled grayscale images, each represented as an 8×8 pixel image. No separate download is required.
 
-## Algorithms
-- Logistic Regression
-- Random Forest
-
-## Features
-Age, annual income, total debt, on-time payment count, employment years, employment type, and debt-to-income ratio.
+## Approach
+- Image pixel values are used as numeric features.
+- StandardScaler standardizes the feature values.
+- Support Vector Machine (SVM) with an RBF kernel learns to classify the digits.
 
 ## Evaluation
-Accuracy, precision, recall, F1-score, ROC-AUC, classification report, confusion matrix, and ROC curve.
+Accuracy, precision, recall, F1-score, classification report, and confusion matrix. A sample prediction image is also saved.
 
 ## Run
 ```bash
 python -m pip install -r requirements.txt
-python credit_scoring.py
+python handwritten_recognition.py
 ```
 
-Generated CSV files and charts are saved in `outputs/`.
+Generated results are saved in `outputs/`.
 
-## Limitations
-The labels are generated from an illustrative formula, so the scores only measure how well models learn this synthetic pattern. This project is for education, not lending, eligibility, or financial advice.
+## Note
+This is a lightweight, reproducible classical machine-learning implementation. The task sheet mentions CNN as an example; this version uses SVM rather than a CNN, making it easier to run on a normal laptop without a deep-learning framework.
